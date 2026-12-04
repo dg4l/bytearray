@@ -101,19 +101,21 @@ ByteArray* file_to_byte_array(char* filename) {
 // general helpers I created while working on something else,
 // thought they would be useful in the library.
 bool put_int32_le(ByteArray* b, int32_t value, unsigned int idx) {
+    uint32_t v = (uint32_t)value;
     if (!b) return false;
-    if (idx + 4 > b->size) return false;
+    if (idx > b->size || b->size - idx < 4) return false;
     for (size_t i = 0; i < 4; ++i) {
-        b->buf[idx + i] = (value >> (i * 8)) & 0xFF;
+        b->buf[idx + i] = (uint8_t)(v >> (i * 8));
     }
     return true;
 }
 
 bool put_int16_le(ByteArray* b, int16_t value, unsigned int idx) {
+    uint16_t v = (uint16_t)value;
     if (!b) return false;
-    if (idx + 2 > b->size) return false;
+    if (idx > b->size || b->size - idx < 2) return false;
     for (size_t i = 0; i < 2; ++i) {
-        b->buf[idx + i] = (value >> (i * 8)) & 0xFF;
+        b->buf[idx + i] = (uint8_t)(v >> (i * 8));
     }
     return true;
 }
@@ -136,19 +138,21 @@ bool get_int16_le(ByteArray* b, unsigned int idx, int16_t* out) {
 }
 
 bool put_int32_be(ByteArray* b, int32_t value, unsigned int idx) {
+    uint32_t v = (uint32_t)value;
     if (!b) return false;
-    if (idx + 4 > b->size) return false;
+    if (idx > b->size || b->size - idx < 4) return false;
     for (size_t i = 0; i < 4; ++i) {
-        b->buf[idx + i] = (value >> 24 - ((i * 8))) & 0xFF;
+        b->buf[idx + i] = (uint8_t)(v >> (24 - i * 8));
     }
     return true;
 }
 
 bool put_int16_be(ByteArray* b, int16_t value, unsigned int idx) {
+    uint16_t v = (uint16_t)value;
     if (!b) return false;
-    if (idx + 2 > b->size) return false;
+    if (idx > b->size || b->size - idx < 2) return false;
     for (size_t i = 0; i < 2; ++i) {
-        b->buf[idx + i] = (value >> 8 - ((i * 8))) & 0xFF;
+        b->buf[idx + i] = (uint8_t)(v >> (8 - i * 8));
     }
     return true;
 }
