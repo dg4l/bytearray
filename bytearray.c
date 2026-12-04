@@ -118,16 +118,21 @@ bool put_int16_le(ByteArray* b, int16_t value, unsigned int idx) {
     return true;
 }
 
-int32_t get_int32_le(ByteArray* b, unsigned int idx) {
-    if (!b) return -1;
-    if (idx + 4 > b->size) return -1;
-    return b->buf[idx + 3] << 24 | b->buf[idx + 2] << 16 | b->buf[idx + 1] << 8 | b->buf[idx];
+bool get_int32_le(ByteArray* b, unsigned int idx, int32_t* out) {
+    if (!b || !out) return false;
+    if (idx > b->size || b->size - idx < 4) return false;
+    uint32_t v = (uint32_t)b->buf[idx + 3] << 24 | (uint32_t)b->buf[idx + 2] << 16 |
+                 (uint32_t)b->buf[idx + 1] << 8  | (uint32_t)b->buf[idx];
+    *out = (int32_t)v;
+    return true;
 }
 
-int16_t get_int16_le(ByteArray* b, unsigned int idx) {
-    if (!b) return -1;
-    if (idx + 2 > b->size) return -1;
-    return b->buf[idx + 1] << 8 | b->buf[idx];
+bool get_int16_le(ByteArray* b, unsigned int idx, int16_t* out) {
+    if (!b || !out) return false;
+    if (idx > b->size || b->size - idx < 2) return false;
+    uint16_t v = (uint16_t)(b->buf[idx + 1] << 8 | b->buf[idx]);
+    *out = (int16_t)v;
+    return true;
 }
 
 bool put_int32_be(ByteArray* b, int32_t value, unsigned int idx) {
@@ -148,14 +153,19 @@ bool put_int16_be(ByteArray* b, int16_t value, unsigned int idx) {
     return true;
 }
 
-int16_t get_int16_be(ByteArray* b, unsigned int idx) {
-    if (!b) return -1;
-    if (idx + 2 > b->size) return -1;
-    return b->buf[idx] << 8 | b->buf[idx + 1];
+bool get_int16_be(ByteArray* b, unsigned int idx, int16_t* out) {
+    if (!b || !out) return false;
+    if (idx > b->size || b->size - idx < 2) return false;
+    uint16_t v = (uint16_t)(b->buf[idx] << 8 | b->buf[idx + 1]);
+    *out = (int16_t)v;
+    return true;
 }
 
-int32_t get_int32_be(ByteArray* b, unsigned int idx) {
-    if (!b) return -1;
-    if (idx + 4 > b->size) return -1;
-    return b->buf[idx] << 24 | b->buf[idx + 1] << 16 | b->buf[idx + 2] << 8 | b->buf[idx + 3];
+bool get_int32_be(ByteArray* b, unsigned int idx, int32_t* out) {
+    if (!b || !out) return false;
+    if (idx > b->size || b->size - idx < 4) return false;
+    uint32_t v = (uint32_t)b->buf[idx] << 24     | (uint32_t)b->buf[idx + 1] << 16 |
+                 (uint32_t)b->buf[idx + 2] << 8  | (uint32_t)b->buf[idx + 3];
+    *out = (int32_t)v;
+    return true;
 }
